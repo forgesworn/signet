@@ -4,6 +4,8 @@
 
 **Decentralised identity verification for Nostr.**
 
+**Needs:** Node.js 22+. Nostr relays to fetch credential events, and a Signet identity for its credentials. No money.
+
 Signet is an open protocol that enables users to prove claims about their identity — age, parenthood, professional status — using zero-knowledge proofs, without revealing personal data or relying on a central authority.
 
 ## What It Does
