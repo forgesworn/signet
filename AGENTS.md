@@ -30,7 +30,7 @@ This repo contains:
 
 ## Development Workflow
 
-### After ANY code change, you MUST:
+### After a code change
 
 1. **Run the full test suite**: `node node_modules/vitest/vitest.mjs run`
 2. **Run typecheck**: `node node_modules/typescript/bin/tsc --noEmit`
@@ -80,7 +80,7 @@ npm run build                                                   # compile to dis
 
 ## Security Conventions
 
-These conventions were established during the security hardening review (2026-03-12) and MUST be followed for all new code:
+These security conventions apply to all new code:
 
 - **Merkle trees**: Use RFC 6962 domain separation: `0x00` prefix for leaf hashes, `0x01` for internal nodes
 - **Ring signatures**: Always include a domain separator (e.g. `signet-sag-v1`, `signet-lsag-v1`) as the first argument to challenge hashes
