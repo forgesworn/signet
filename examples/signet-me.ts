@@ -11,7 +11,7 @@ import {
   createSignetIdentity,
   deriveAdditionalPersona,
   splitSecret,
-  reconstructSecret,
+  reconstructSecretStrict,
   shareToWords,
   wordsToShare,
   createQRPayload,
@@ -72,7 +72,7 @@ for (const share of shares) {
 }
 
 // Verify reconstruction with shares 1 and 3 (skipping share 2)
-const reconstructed = reconstructSecret(
+const reconstructed = reconstructSecretStrict(
   [wordsToShare(shareToWords(shares[0])), wordsToShare(shareToWords(shares[2]))],
   2
 );
