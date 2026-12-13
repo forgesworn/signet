@@ -401,6 +401,7 @@ export { encodeNsec, decodeNsec, encodeNpub, decodeNpub } from 'nsec-tree/encodi
 export {
   splitSecret,
   reconstructSecret,
+  reconstructSecretStrict,
   shareToWords,
   wordsToShare,
 } from '@forgesworn/shamir-words';

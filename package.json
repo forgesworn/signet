@@ -70,7 +70,7 @@
   "dependencies": {
     "@forgesworn/range-proof": "^2.0.0",
     "@forgesworn/ring-sig": "^3.0.0",
-    "@forgesworn/shamir-words": "^1.2.0-alpha.1",
+    "@forgesworn/shamir-words": "^1.3.0",
     "@noble/curves": "^2.0.1",
     "@noble/hashes": "^2.0.1",
     "@scure/bip39": "^2.0.1",

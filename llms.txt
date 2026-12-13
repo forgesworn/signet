@@ -146,6 +146,10 @@ Import from `signet-protocol/experimental`. Nothing here is exported from the pa
 
 The voting extension (kinds 30482–30484) is specified in `spec/voting.md` and implemented in the separate `nostr-anon-vote` package on npm, not in `signet-protocol`.
 
+## Recovering a backup
+
+For word shares decoded with `wordsToShare`, use `reconstructSecretStrict(shares, threshold)` with the original threshold. Each of the first `threshold` shares must carry a matching integer threshold. Extra shares are ignored. This checks metadata only. Verify the recovered identity before using it. The existing `reconstructSecret` export still accepts shares with missing threshold metadata.
+
 ## Optional
 
 These paths ship in the npm package (`spec/`, `examples/`, and the `docs/` pages named below and in the experimental section above), so the relative links resolve inside `node_modules/signet-protocol/`. The examples import from the package's own `src/` directory; in your own code import from `signet-protocol`.

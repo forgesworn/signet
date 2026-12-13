@@ -59,6 +59,10 @@ See [Signet in 5 Minutes](docs/signet-in-5-minutes.md) for a full developer over
 
 For LLM and agent tooling, [llms.txt](llms.txt) is a concise API overview and [llms-full.txt](llms-full.txt) adds the full protocol and voting specifications and the developer guides in one file. Both ship in the npm package, as do `spec/`, `examples/` and the four `docs/` pages linked from this README and `llms.txt` (`signet-in-5-minutes.md`, `implementation-levels.md`, `private-vault-v1.md` and `bot-ownership-v1.md`), so those relative links resolve inside `node_modules/signet-protocol/`. Other files under `docs/`, `legal/` and `tests/` stay in the repository only.
 
+## Recovering a backup
+
+For word shares decoded with `wordsToShare`, use `reconstructSecretStrict(shares, threshold)` with the original threshold. Each of the first `threshold` shares must carry a matching integer threshold. Extra shares are ignored. This checks metadata only. Verify the recovered identity before using it. The existing `reconstructSecret` export still accepts shares with missing threshold metadata.
+
 ## Protocol
 
 The full specification is at [`spec/protocol.md`](spec/protocol.md).
