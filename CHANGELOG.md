@@ -1,3 +1,11 @@
+## 1.14.0 (2026-12-16)
+
+### Features
+
+- answer relay AUTH through a signer that keeps its key
+
+
+
 ## 1.13.0 (2026-12-13)
 
 ### Features
