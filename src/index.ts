@@ -254,6 +254,7 @@ export type {
   SubscriptionCallback,
   RelayState,
   RelayOptions,
+  RelayAuthSigner,
 } from './relay.js';
 
 // Event Store
