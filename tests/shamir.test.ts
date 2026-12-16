@@ -6,8 +6,18 @@ import {
   wordsToShare,
 } from '@forgesworn/shamir-words';
 import { wordlist as BIP39_WORDLIST } from '@scure/bip39/wordlists/english.js';
+import { reconstructSecretStrict } from '../src/index.js';
 
 describe('shamir', () => {
+  it('exposes strict recovery while retaining legacy recovery for unlabelled shares', () => {
+    const secret = new Uint8Array([1, 2, 3, 4]);
+    const shares = splitSecret(secret, 2, 3);
+    expect(reconstructSecretStrict(shares, 2)).toEqual(secret);
+    const unlabelled = shares.map(share => ({ ...share, threshold: NaN }));
+    expect(() => reconstructSecretStrict(unlabelled, 2)).toThrow(/threshold/i);
+    expect(reconstructSecret(unlabelled, 2)).toEqual(secret);
+  });
+
   // A known 16-byte secret (128-bit, standard for 12-word mnemonic entropy)
   const secret16 = new Uint8Array([
     0xde, 0xad, 0xbe, 0xef, 0xca, 0xfe, 0xba, 0xbe,
